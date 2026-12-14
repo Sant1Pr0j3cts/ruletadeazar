@@ -1,150 +1,109 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <title>SNOWFIT</title>
-
-  <!-- Fuentes sugeridas -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-
-  <!-- Estilos -->
-  <link rel="stylesheet" href="style.css" />
-  <!-- Si tienes referencia.txt, conviértelo en referencia.css y activa esta línea:
-  <link rel="stylesheet" href="referencia.css" /> -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Ruleta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7f7;color:#222;font:15px Arial,Helvetica,sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}.container{max-width:960px;margin:0 auto;padding:0 16px}.topbar{background:#343a40;color:#fff;min-height:46px;display:flex;align-items:center;justify-content:space-between;padding:6px 12px;gap:14px}.brand{font-size:15px;font-weight:600}.nav-current{font-size:13px;color:#e7e7e7;margin-left:18px}.fullscreen{border:1px solid #d7d7d7;background:transparent;color:white;padding:7px 10px;font-size:12px;border-radius:2px}.fullscreen:hover{background:#505860}.layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:44px;align-items:start;padding:12px 12px 25px}.stage{text-align:center;min-width:0}h1{font-size:30px;line-height:1.25;margin:0 0 15px;font-weight:600}.wheelbox{position:relative;width:min(100%,510px);aspect-ratio:1;margin:0 auto;cursor:pointer;isolation:isolate}.wheel{width:100%;height:100%;display:block;transform-origin:center;will-change:transform;user-select:none}.pointer{position:absolute;z-index:3;right:-5px;top:50%;transform:translateY(-50%);width:29px;height:22px;pointer-events:none;filter:drop-shadow(1px 1px 1px #0004)}.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;border:0;border-radius:10px;background:rgba(25,25,25,.66);color:#fff;font-size:clamp(17px,2.4vw,25px);line-height:1.3;padding:10px 20px;white-space:nowrap;min-width:56%;max-width:92%;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.center.result{background:rgba(25,25,25,.82);white-space:normal;overflow-wrap:anywhere;font-weight:bold}.center:disabled{opacity:1;cursor:default}.center-label{display:block}.center.result small{display:block;font-size:13px;font-weight:normal;margin-bottom:4px}.result-line{min-height:26px;font-size:14px;margin:13px 0 0}.controls{text-align:center;display:flex;gap:6px;justify-content:center;align-items:center;margin:1px 0 12px}.start,.reset{border:0;color:white;border-radius:3px;padding:10px 13px;font-size:15px}.start{background:#007bff}.start:hover:not(:disabled){background:#0069d9}.reset{background:#e07886;padding:7px 10px;font-size:12px}.reset:hover:not(:disabled){background:#ce6271}.names{width:100%;height:clamp(280px,60vh,470px);resize:vertical;display:block;background:#fff;color:#222;border:1px solid #333;border-radius:0;padding:8px;line-height:1.38;font-size:15px}.names:focus{outline:2px solid #78b4f8;outline-offset:1px}.tools{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:6px}.small{background:#fcfcfc;border:1px solid #999;border-radius:2px;padding:5px 7px;color:#444;font-size:11px}.small:hover{background:#eee}.hint{font-size:12px;line-height:1.5;color:#666;margin:9px 0 12px}.shortcuts{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 7px;font-size:12px;color:#555;text-align:left;margin:17px 0}.shortcuts kbd{justify-self:start;border:1px solid #999;border-radius:2px;background:#fff;color:#444;padding:1px 3px;font:11px Arial}.demo{font-size:11px;color:#777;line-height:1.4;padding-top:11px;border-top:1px solid #e1dcdc}.feedback{min-height:16px;margin:6px 0;color:#855200;font-size:12px}.confetti{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.confetti i{position:absolute;top:-20px;width:8px;height:13px;animation:fall var(--duration) var(--delay) ease-in forwards}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(640deg);opacity:0}}.center:focus-visible,.wheelbox:focus-visible,button:focus-visible{outline:2px solid #007bff;outline-offset:3px}.layout.list-hidden{grid-template-columns:1fr}.layout.list-hidden aside{display:none}.show-list{display:none}.list-hidden .show-list{display:inline-block;margin-top:10px}body:fullscreen{overflow:auto;background:#fbf7f7}@media(max-width:700px){.container{padding:0 8px}.layout{grid-template-columns:1fr;gap:15px;padding:12px 8px}.wheelbox{width:min(100%,430px)}h1{font-size:26px}.names{height:180px}.shortcuts{display:none}.controls{margin-top:0}.pointer{width:24px}.center{font-size:18px;padding:9px 10px}}@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
 </head>
-<body class="gradient-dark text-soft-gray">
-  <header id="main-header" class="sticky-header">
-  <div class="logo-small">SNOWFIT</div>
-  <nav>
-    <a href="#">Inicio</a>
-    <a href="#productos">Productos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-
-
-  <main>
- <section class="hero-gucci" id="hero">
-  <h1 class="hover-underline">SNOWFIT</h1>
-  <h2 class="hover-underline">Colección 2025</h2>
+<body>
+<div class="container">
+<header class="topbar"><div><span class="brand">Inicio</span><span class="nav-current">Ruleta</span></div><button class="fullscreen" id="fullscreen">Pantalla completa</button></header>
+<main class="layout" id="layout">
+<section class="stage" aria-label="Ruleta de participantes">
+<h1 id="title">La Ruleta</h1>
+<div class="wheelbox" id="wheelbox" role="button" tabindex="0" aria-label="Girar la ruleta">
+<svg id="wheel" class="wheel" viewBox="0 0 500 500" role="img" aria-label="Participantes"></svg>
+<svg class="pointer" viewBox="0 0 29 22" aria-hidden="true"><path d="M1 11 L27 2 L27 20 Z" fill="#e31c24" stroke="#b41920" stroke-width=".6"/></svg>
+<div id="center" class="center"><span class="center-label">haz clic para girarlo</span></div>
+</div>
+<div class="result-line" id="result" role="status" aria-live="polite"></div>
+<button class="small show-list" id="showList">Mostrar participantes</button>
+<p class="demo">Modo demostraci&oacute;n: resultado predeterminado.</p>
 </section>
-
-
-
-    <!-- Productos -->
-    <section id="productos" class="container-card">
-      <!-- Tarjeta 1 -->
-      <article class="item futuristic-card">
-        <div class="card-media flip glass-card neon-border">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img src="https://picsum.photos/400/400?random=1" alt="Producto 1" loading="lazy" />
-            </div>
-            <div class="flip-back">
-              <ul class="features">
-                <li>Tejido térmico</li>
-                <li>Secado rápido</li>
-                <li>Costuras planas</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="card-info">
-          <h3 class="text-warm-beige">Camiseta Snowfit Pro</h3>
-          <p class="price text-custom-beige">$129.900</p>
-          <button class="btn btn-primary add-to-cart" data-id="p1">Agregar</button>
-        </div>
-      </article>
-
-      <!-- Tarjeta 2 -->
-      <article class="item futuristic-card">
-        <div class="card-media flip glass-card neon-border">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img src="https://picsum.photos/400/400?random=2" alt="Producto 2" loading="lazy" />
-            </div>
-            <div class="flip-back">
-              <ul class="features">
-                <li>Compresión media</li>
-                <li>UV 50+</li>
-                <li>Antimicrobiano</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="card-info">
-          <h3 class="text-warm-beige">Leggins Active</h3>
-          <p class="price text-custom-beige">$159.900</p>
-          <button class="btn btn-primary add-to-cart" data-id="p2">Agregar</button>
-        </div>
-      </article>
-
-      <!-- Tarjeta 3 -->
-      <article class="item futuristic-card">
-        <div class="card-media flip glass-card neon-border">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <img src="https://picsum.photos/400/400?random=3" alt="Producto 3" loading="lazy" />
-            </div>
-            <div class="flip-back">
-              <ul class="features">
-                <li>Impermeable</li>
-                <li>Respirable</li>
-                <li>Reflectivo</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="card-info">
-          <h3 class="text-warm-beige">Cortaviento Urban</h3>
-          <p class="price text-custom-beige">$199.900</p>
-          <button class="btn btn-primary add-to-cart" data-id="p3">Agregar</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- Carrito mínimo -->
-    <section class="cart glass-card" aria-live="polite">
-      <h3>Carrito</h3>
-      <ul id="cartList" class="cart-list"></ul>
-      <div class="cart-footer">
-        <span>Total:</span>
-        <strong id="cartTotal">$0</strong>
-        <button id="checkout" class="btn btn-outline">Pagar</button>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto" class="contact glass-card">
-      <h3>Contacto</h3>
-      <form id="contactForm" class="form">
-        <label class="form-field">
-          <span>Nombre</span>
-          <input type="text" name="nombre" required />
-        </label>
-        <label class="form-field">
-          <span>Email</span>
-          <input type="email" name="email" required />
-        </label>
-        <label class="form-field">
-          <span>Mensaje</span>
-          <textarea name="mensaje" rows="4" required></textarea>
-        </label>
-        <button class="btn btn-primary">Enviar</button>
-        <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <small>© <span id="year"></span> SNOWFIT — Todos los derechos reservados</small>
-  </footer>
-
-  <script src="app.js" defer></script>
-  <a href="https://wa.me/573023339096" class="whatsapp-button" target="_blank" aria-label="Chat en WhatsApp">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
-</a>
-
+<aside aria-label="Lista de participantes">
+<div class="controls"><button class="start" id="start">Iniciar</button><button class="reset" id="reset">Reiniciar</button></div>
+<textarea class="names" id="names" aria-label="Participantes, uno por linea" spellcheck="false"></textarea>
+<div class="tools"><button class="small" id="editTitle">T&iacute;tulo</button><button class="small" id="edit">Editar</button><button class="small" id="hideList">esconder...</button></div>
+<p class="hint">Escribe un nombre por l&iacute;nea para agregar o quitar participantes.</p>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="shortcuts"><kbd>SPACE</kbd><span>G&iacute;ralo</span><kbd>X</kbd><span>Cerrar el resultado</span><kbd>R</kbd><span>Reiniciar</span><kbd>E</kbd><span>Editar</span><kbd>F</kbd><span>Pantalla completa</span></div>
+</aside>
+</main>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<script>
+'use strict';
+const DEFAULTS=['Juan','Nata mora','Nata wilches'];
+const FIXED_WINNER='Nata wilches';
+const COLORS=['#4168cf','#ff8073','#9afb93','#f5e0ac','#dba1dd'];
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const wheel=$('wheel'), names=$('names'), center=$('center');
+let participants=[...DEFAULTS], rotation=0, spinning=false, spinToken=0;
+const norm=s=>s.trim().toLocaleLowerCase('es');
+const mod=(n,m)=>((n%m)+m)%m;
+function svg(tag,attrs,txt){const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!==undefined)el.textContent=txt;return el;}
+function point(r,angle){const a=angle*Math.PI/180;return[250+r*Math.cos(a),250+r*Math.sin(a)];}
+function draw(){
+  wheel.replaceChildren();const n=participants.length,step=360/n,r=247;
+  participants.forEach((name,i)=>{
+    const a=-90+i*step,b=a+step,mid=a+step/2,p=point(r,a),q=point(r,b);
+    const fill=COLORS[i%COLORS.length];
+    wheel.append(n===1?svg('circle',{cx:250,cy:250,r,fill}):svg('path',{d:`M250 250 L${p[0]} ${p[1]} A${r} ${r} 0 ${step>180?1:0} 1 ${q[0]} ${q[1]} Z`,fill}));
+    const position=point(n===1?120:157,mid);
+    let angle=mid;if(mod(mid,360)>90&&mod(mid,360)<270)angle+=180;
+    const fontsize=Math.max(8,Math.min(29,Math.floor(180/n*1.2),Math.floor(148/(Math.max(4,name.length)*.55))));
+    const maxChars=Math.max(5,Math.floor(160/(fontsize*.55)));
+    const label=name.length>maxChars?name.slice(0,maxChars-1)+'\u2026':name;
+    const text=svg('text',{x:position[0],y:position[1],fill:'#171717','font-family':'Arial,sans-serif','font-size':fontsize,'text-anchor':'middle','dominant-baseline':'central',transform:`rotate(${angle} ${position[0]} ${position[1]})`},label);
+    text.append(svg('title',{},name));wheel.append(text);
+  });
+  wheel.append(svg('circle',{cx:250,cy:250,r:247,fill:'none',stroke:'#858585','stroke-width':1.15}));
+  wheel.setAttribute('aria-label','Ruleta: '+participants.join(', '));
+}
+function overlay(text,won=false){center.replaceChildren();center.classList.toggle('result',won);if(won){const small=document.createElement('small');small.textContent='Ganadora';center.append(small);}const label=document.createElement('span');label.className='center-label';label.textContent=text;center.append(label);}
+function clearResult(){overlay('haz clic para girarlo');$('result').textContent='';$('confetti').replaceChildren();}
+function sync(commit=false){
+  const unique=new Set();participants=names.value.split(/\r?\n/).map(x=>x.trim()).filter(x=>{if(!x||unique.has(norm(x)))return false;unique.add(norm(x));return true;});
+  const missing=!unique.has(norm(FIXED_WINNER));
+  if(missing)participants.push(FIXED_WINNER);
+  $('feedback').textContent=missing?'Nata wilches se conserva en el modo demostraci\u00f3n.':'';
+  if(commit){names.value=participants.join('\n');$('feedback').textContent='';}
+  rotation=0;wheel.style.transition='none';wheel.style.transform='rotate(0deg)';draw();clearResult();
+}
+function reset(){if(spinning)return;names.value=DEFAULTS.join('\n');sync(true);}
+function lock(on){spinning=on;for(const id of ['start','reset','names','edit','editTitle'])$(id).disabled=on;}
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=$('confetti');box.replaceChildren();for(let i=0;i<70;i++){const item=document.createElement('i');item.style.left=Math.random()*100+'%';item.style.background=COLORS[i%COLORS.length];item.style.setProperty('--duration',(2.2+Math.random()*1.5)+'s');item.style.setProperty('--delay',Math.random()*.5+'s');item.style.setProperty('--drift',(Math.random()*180-90)+'px');box.append(item);}setTimeout(()=>box.replaceChildren(),4500);
+}
+function spin(){
+  if(spinning)return;
+  if(!participants.some(x=>norm(x)===norm(FIXED_WINNER)))sync(true);
+  if(names.value!==participants.join('\n'))names.value=participants.join('\n');
+  lock(true);clearResult();overlay('Girando...');$('feedback').textContent='';
+  const idx=participants.findIndex(x=>norm(x)===norm(FIXED_WINNER));
+  const step=360/participants.length;
+  // El indicador derecho corresponde al angulo cero. Centrar el sector elegido.
+  const target=mod(90-(idx+.5)*step,360);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,duration=reduce?800:5200;
+  rotation+=(reduce?1:6+Math.floor(Math.random()*3))*360+mod(target-mod(rotation,360),360);
+  const token=++spinToken;let finished=false;
+  function finish(){if(finished||token!==spinToken)return;finished=true;wheel.removeEventListener('transitionend',onEnd);rotation=mod(rotation,360);wheel.style.transition='none';wheel.style.transform=`rotate(${rotation}deg)`;overlay(participants[idx],true);$('result').textContent='Ganadora: '+participants[idx];lock(false);celebrate();}
+  function onEnd(e){if(e.target===wheel&&e.propertyName==='transform')finish();}
+  wheel.addEventListener('transitionend',onEnd);void wheel.getBoundingClientRect();wheel.style.transition=`transform ${duration}ms cubic-bezier(.12,.68,.13,1)`;wheel.style.transform=`rotate(${rotation}deg)`;setTimeout(finish,duration+200);
+}
+async function fullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen();}else{await document.documentElement.requestFullscreen();}}catch(e){$('result').textContent='Puedes activar la pantalla completa con F11.';}}
+$('fullscreen').addEventListener('click',fullscreen);document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa';});
+names.addEventListener('input',()=>{if(!spinning)sync(false);});
+$('start').addEventListener('click',spin);$('wheelbox').addEventListener('click',spin);$('wheelbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();spin();}});
+$('reset').addEventListener('click',reset);$('edit').addEventListener('click',()=>names.focus());
+$('editTitle').addEventListener('click',()=>{const t=prompt('Titulo de la ruleta:',$('title').textContent);if(t&&t.trim()){$('title').textContent=t.trim();document.title=t.trim();}});
+$('hideList').addEventListener('click',()=>$('layout').classList.add('list-hidden'));$('showList').addEventListener('click',()=>$('layout').classList.remove('list-hidden'));
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,button')||e.ctrlKey||e.altKey||e.metaKey)return;const key=e.key.toLowerCase();if(key===' '){e.preventDefault();spin();}else if(key==='x'&&!spinning)clearResult();else if(key==='r')reset();else if(key==='e'&&!spinning){$('layout').classList.remove('list-hidden');names.focus();}else if(key==='f')fullscreen();});
+reset();
+</script>
 </body>
 </html>
